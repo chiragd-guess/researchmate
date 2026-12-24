@@ -30,6 +30,36 @@ backend/    API, PDF processing, search, model calls, tests
 frontend/   React app
 ```
 
+## Setup
+
+You need Git, GitHub CLI and Conda. Ollama is needed to run the model locally.
+
+**First time only**
+
+```bash
+gh repo clone YOUR_USERNAME/researchmate
+cd researchmate
+conda create -n researchmate python=3.12 -y
+conda activate researchmate
+python -m pip install -r backend/requirements.txt
+```
+
+**In every new terminal**
+
+```bash
+conda activate researchmate
+```
+
+Your prompt should show `(researchmate)`, not `(base)`.
+
+**When `requirements.txt` changes**
+
+```bash
+python -m pip install -r backend/requirements.txt
+```
+
+To add a package, put it in `backend/requirements.txt` with its exact version (`name==version`) and commit it in the same PR as the code that needs it.
+
 ## Daily Git workflow
 
 Follow these steps for every new task.
