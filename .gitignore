@@ -227,3 +227,7 @@ __marimo__/
 node_modules/
 dist/
 .DS_Store
+.env
+__pycache__/
+.DS_Store
+node_modules/
