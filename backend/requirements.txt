@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+pytest
+psycopg[binary]
+pymupdf
+fastembed
+python-multipart
