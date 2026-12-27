@@ -14,6 +14,7 @@ def ask(question: str, hits: list) -> str:
         json={
             "model": os.environ["LLM_MODEL"],
             "temperature": 0.1,
+            "reasoning_effort": "none",
             "messages": [
                 {"role": "system", "content": SYSTEM},
                 {"role": "user", "content": f"{sources}\n\nQuestion: {question}"},

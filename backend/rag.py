@@ -1,4 +1,5 @@
 import sys
+import re
 import resource
 import pymupdf
 from fastembed import TextEmbedding
@@ -16,6 +17,10 @@ def chunk(text: str, size=220, overlap=40):
 
 def embed(texts):
     return [v.tolist() for v in model.embed(texts, batch_size=2)]
+
+def cited(answer: str, n: int):
+    ids = {int(x) for x in re.findall(r"\bS(\d+)\b", answer)}
+    return sorted(i for i in ids if 1 <= i <= n)
 
 if __name__ == "__main__":
     for path in sys.argv[1:]:
