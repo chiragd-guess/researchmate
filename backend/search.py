@@ -1,9 +1,8 @@
 import hashlib
 import sys
-import psycopg
 from rag import pages, chunk, embed
+from db import get_connection # import the get_connection function from the db module to establish a database connection
 
-DB = "postgresql://postgres:dev@localhost:5433/postgres"
 
 def save(conn, path):
     data = open(path, "rb").read()
@@ -28,7 +27,7 @@ def search(conn, question):
 
 if __name__ == "__main__":
     question, *paths = sys.argv[1:]
-    with psycopg.connect(DB) as conn:
+    with get_connection() as conn:  # establish a database connection using the get_connection function
         for path in paths:
             save(conn, path)
         for name, page, text in search(conn, question):

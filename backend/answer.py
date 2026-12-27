@@ -1,8 +1,8 @@
 import sys
-import psycopg
 from llm import ask
 from rag import cited
-from search import DB, search
+from db import get_connection
+from search import search
 
 def answer(conn, question):
     hits = search(conn, question)
@@ -13,7 +13,7 @@ def answer(conn, question):
     return reply, [(i, hits[i - 1][0], hits[i - 1][1]) for i in ids]
 
 if __name__ == "__main__":
-    with psycopg.connect(DB) as conn:
+    with get_connection() as conn:
         reply, sources = answer(conn, sys.argv[1])
     print(reply)
     for i, name, page in sources:
