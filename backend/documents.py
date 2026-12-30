@@ -1,3 +1,4 @@
+from uuid import UUID
 from pathlib import Path
 
 import pymupdf
@@ -71,3 +72,15 @@ def list_documents():
         }
         for row in rows
     ]
+
+@router.delete("/api/v1/documents/{document_id}", status_code=204)
+def delete_document(document_id: UUID):
+    # Delete the document and its associated chunks
+    with get_connection() as conn:
+        result = conn.execute(
+            "DELETE FROM documents WHERE id = %s RETURNING id",
+            (document_id,)
+        ).fetchone()
+
+        if result is None:
+            raise HTTPException(404, "Document not found")

@@ -127,3 +127,47 @@ def test_list_documents_empty(monkeypatch): # Test listing documents when the da
 
     assert response.status_code == 200 # Check that the response status code is 200 OK
     assert response.json() == [] # Verify that the response contains an empty list, indicating no documents are present
+
+def test_delete_document_success(monkeypatch):
+    mock_connection = MagicMock()
+    conn = mock_connection.return_value.__enter__.return_value
+
+    conn.execute.return_value.fetchone.return_value = (
+        "123e4567-e89b-12d3-a456-426614174000",
+    )
+
+    monkeypatch.setattr(
+        documents, "get_connection", mock_connection
+    )
+
+    response = client.delete(
+        "/api/v1/documents/123e4567-e89b-12d3-a456-426614174000"
+    )
+
+    assert response.status_code == 204
+    assert response.content == b""
+    conn.execute.assert_called_once()
+
+
+def test_delete_document_not_found(monkeypatch):
+    mock_connection = MagicMock()
+    conn = mock_connection.return_value.__enter__.return_value
+
+    conn.execute.return_value.fetchone.return_value = None
+
+    monkeypatch.setattr(
+        documents, "get_connection", mock_connection
+    )
+
+    response = client.delete(
+        "/api/v1/documents/123e4567-e89b-12d3-a456-426614174000"
+    )
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Document not found"
+
+
+def test_delete_document_invalid_id():
+    response = client.delete("/api/v1/documents/invalid-id")
+
+    assert response.status_code == 422
