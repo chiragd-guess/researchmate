@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import UploadPanel from './UploadPanel.jsx'
 import DocumentList from './DocumentList.jsx'
+import ChatPanel from './ChatPanel.jsx'
 import './library.css'
 
-// Sample papers until we connect the backend
+// Sample papers until backend is connected
 const samples = [
   { id: '1', filename: 'attention.pdf' },
   { id: '2', filename: 'bert.pdf' },
@@ -33,7 +34,7 @@ export default function Library() {
 
       <section className="ask">
         <h1>Ask your papers.</h1>
-        <p className="hint">The question box is coming next.</p>
+        <ChatPanel documents={documents} />
       </section>
     </main>
   )
