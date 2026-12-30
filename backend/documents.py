@@ -54,3 +54,20 @@ def upload_document(file: UploadFile = File(...)): # Upload a PDF document and s
         "id": str(document_id),
         "filename": filename
     }
+
+@router.get("/api/v1/documents") # List all uploaded documents with their IDs and filenames
+def list_documents():
+    # Retrieve document metadata from PostgreSQL
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT id, filename FROM documents ORDER BY filename"
+        ).fetchall()
+
+    # Convert database rows into JSON-compatible dictionaries
+    return [
+        {
+            "id": str(row[0]),
+            "filename": row[1]
+        }
+        for row in rows
+    ]

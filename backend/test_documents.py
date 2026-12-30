@@ -81,3 +81,49 @@ def test_empty_pdf():
     response = upload(make_pdf(text=""))
 
     assert response.status_code == 422 # Unprocessable Entity due to no extractable text
+
+def test_list_documents(monkeypatch):
+    # Mock the database connection factory
+    mock_connection = MagicMock()
+
+    # Access the connection returned by get_connection()
+    conn = mock_connection.return_value.__enter__.return_value
+
+    # Simulate database query results
+    conn.execute.return_value.fetchall.return_value = [ # Simulate two documents in the database
+        ("123", "paper.pdf"),
+        ("456", "research.pdf")
+    ]
+
+    monkeypatch.setattr(
+        documents, "get_connection", mock_connection # Mock the database connection factory
+    )
+
+    response = client.get("/api/v1/documents") # Send a GET request to list documents
+
+    mock_connection.assert_called_once() # Ensure that the database connection factory was called once
+    conn.execute.assert_called_once() # Ensure that the database query was executed once
+
+    assert response.status_code == 200 # Check that the response status code is 200 OK
+    assert response.json() == [ # Verify that the response contains the expected document metadata
+        {"id": "123", "filename": "paper.pdf"},
+        {"id": "456", "filename": "research.pdf"}
+    ]
+
+
+def test_list_documents_empty(monkeypatch): # Test listing documents when the database is empty
+    mock_connection = MagicMock()
+
+    conn = mock_connection.return_value.__enter__.return_value # Access the connection returned by get_connection()
+    conn.execute.return_value.fetchall.return_value = [] # Simulate no documents in the database
+
+    monkeypatch.setattr(
+        documents, "get_connection", mock_connection # Mock the database connection factory
+    )
+
+    response = client.get("/api/v1/documents") # Send a GET request to list documents
+
+    conn.execute.assert_called_once() # Ensure the database query was executed
+
+    assert response.status_code == 200 # Check that the response status code is 200 OK
+    assert response.json() == [] # Verify that the response contains an empty list, indicating no documents are present
