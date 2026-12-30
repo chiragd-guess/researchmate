@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Home from './components/Home.jsx'
+import Library from './components/Library.jsx'
 
 export default function App() {
   // The part of the address after # decides which page to show
@@ -18,10 +19,7 @@ export default function App() {
       </header>
 
       {hash === '#library' ? (
-        <main className="library">
-          <h1>Your library</h1>
-          <p className="intro">Upload and questions are coming next.</p>
-        </main>
+        <Library />
       ) : (
         <Home />
       )}
