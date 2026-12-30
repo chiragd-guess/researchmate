@@ -1,9 +1,13 @@
 from fastapi import FastAPI
-from chat import router
+from chat import router as chat_router
+from documents import router as documents_router
 
-app = FastAPI(title="ResearchMate") # Main application instance
-app.include_router(router)
+app = FastAPI(title="ResearchMate")
 
-@app.get("/health") # Health check endpoint
+app.include_router(chat_router)
+app.include_router(documents_router)
+
+
+@app.get("/health")
 def health():
     return {"status": "ok"}
