@@ -1,4 +1,22 @@
 [
-  {"q": "What QBER threshold aborts the BB84 protocol?", "file": "QKDecode.pdf", "page": 4},
+  {"q": "How many identical layers does the encoder have?", "file": "attention.pdf", "page": 3},
+  {"q": "What is the output dimension of the sub-layers and embedding layers?", "file": "attention.pdf", "page": 3},
+  {"q": "Why are the dot products scaled in Scaled Dot-Product Attention?", "file": "attention.pdf", "page": 4},
+  {"q": "How many parallel attention heads does the model use?", "file": "attention.pdf", "page": 5},
+  {"q": "What is the inner-layer dimensionality of the feed-forward network?", "file": "attention.pdf", "page": 5},
+  {"q": "In what three ways does the Transformer use multi-head attention?", "file": "attention.pdf", "page": 5},
+  {"q": "Which functions are used for positional encoding?", "file": "attention.pdf", "page": 6},
+  {"q": "What is the per-layer complexity of self-attention compared with recurrent layers?", "file": "attention.pdf", "page": 6},
+  {"q": "How many sentence pairs are in the English-German training dataset?", "file": "attention.pdf", "page": 7},
+  {"q": "What hardware were the models trained on, and how long did each base model training step take?", "file": "attention.pdf", "page": 7},
+  {"q": "Which optimizer was used, and with what beta values?", "file": "attention.pdf", "page": 7},
+  {"q": "How many warmup steps were used for the learning rate?", "file": "attention.pdf", "page": 7},
+  {"q": "What value of label smoothing was used?", "file": "attention.pdf", "page": 8},
+  {"q": "What beam size and length penalty were used for translation?", "file": "attention.pdf", "page": 8},
+  {"q": "How many layers did the model trained for constituency parsing have?", "file": "attention.pdf", "page": 9},
+  {"q": "What batch size was used for the constituency parsing experiments?", "file": null, "page": null},
+  {"q": "What BLEU score did the Transformer get on Japanese-to-English translation?", "file": null, "page": null},
+  {"q": "How much did training the big model cost in US dollars?", "file": null, "page": null},
+  {"q": "How does BERT pre-train the Transformer encoder?", "file": null, "page": null},
   {"q": "How do I bake a chocolate cake?", "file": null, "page": null}
 ]
