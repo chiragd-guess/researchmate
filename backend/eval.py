@@ -10,6 +10,7 @@ with open("backend/questions.json") as f:
 hits_ok = answerable = missing_ok = missing = 0
 with get_connection() as conn:
     for t in tests:
+        time.sleep(25)
         start = time.time()
         reply, sources = answer(conn, t["q"])
         seconds = time.time() - start
