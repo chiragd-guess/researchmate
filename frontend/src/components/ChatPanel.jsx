@@ -1,27 +1,19 @@
 import { useState } from 'react'
 import './chat.css'
+import { api } from '../api.js'
 
 const examples = ['What problem does it solve?', 'What method is used?', 'What are the limitations?']
 const NOT_FOUND = 'Not found in your documents'
 
-// Pretend backend until step 4. A question about the weather gives "not found".
-async function fakeAsk(question, documents) {
-  await new Promise((resolve) => setTimeout(resolve, 900))
-  if (question.toLowerCase().includes('weather')) {
-    return { answer: NOT_FOUND, citations: [] }
-  }
-  return {
-    answer: 'This is a sample answer that shows where a citation appears. [S1]',
-    citations: [{ id: 'S1', filename: documents[0].filename, page: 3 }],
-  }
-}
-
 // Turns [S1] in the answer into a clickable number
 function Answer({ text, onPick }) {
-  // First turn [S1, S2] into [S1][S2]
-  const tidy = text.replace(/\[(S\d+(?:\s*,\s*S\d+)+)\]/g, (match, group) =>
-    group.split(',').map((id) => `[${id.trim()}]`).join(''),
-  )
+  const tidy = text
+    .replace(/\*\*/g, '') // remove bold markers
+    // turn [S1, S2] into [S1][S2]
+    .replace(/\[(S\d+(?:\s*,\s*S\d+)+)\]/g, (match, group) =>
+      group.split(',').map((id) => `[${id.trim()}]`).join(''),
+    )
+    .replace(/(\[S\d+\]\.?)\s+(?=[A-Z])/g, '$1\n\n') // new paragraph after a cited sentence
 
   return (
     <p className="answer">
@@ -43,6 +35,7 @@ export default function ChatPanel({ documents }) {
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [selected, setSelected] = useState('')
+  const [error, setError] = useState('')
   const empty = documents.length === 0
 
   async function handleSubmit(event) {
@@ -51,8 +44,25 @@ export default function ChatPanel({ documents }) {
     setLoading(true)
     setResult(null)
     setSelected('')
-    setResult(await fakeAsk(question, documents))
+    setError('')
+    try {
+      setResult(await api('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question }),
+      }))
+    } catch (err) {
+      setError(err.message)
+    }
     setLoading(false)
+  }
+
+  // One line per file and page, listing all the citation numbers for it
+  const grouped = {}
+  for (const c of result?.citations ?? []) {
+    const key = `${c.filename}|${c.page}`
+    grouped[key] ??= { ...c, key, ids: [] }
+    grouped[key].ids.push(c.id)
   }
 
   return (
@@ -78,6 +88,7 @@ export default function ChatPanel({ documents }) {
       </div>
 
       <div aria-live="polite">
+        {error && <p className="error" role="alert">{error}</p>}
         {loading && <p className="status">Reading your papers…</p>}
 
         {result?.answer === NOT_FOUND && (
@@ -88,9 +99,9 @@ export default function ChatPanel({ documents }) {
           <>
             <Answer text={result.answer} onPick={setSelected} />
             <ul className="sources">
-              {result.citations.map((source) => (
-                <li key={source.id} className={source.id === selected ? 'selected' : ''}>
-                  <span>{source.id.slice(1)}. {source.filename}</span>
+              {Object.values(grouped).map((source) => (
+                <li key={source.key} className={source.ids.includes(selected) ? 'selected' : ''}>
+                  <span>{source.ids.map((id) => id.slice(1)).join(', ')}. {source.filename}</span>
                   <span>Page {source.page}</span>
                 </li>
               ))}
