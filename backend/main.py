@@ -5,6 +5,7 @@ import os
 from fastapi import Depends
 from fastapi.middleware.cors import CORSMiddleware
 from auth import require_key
+from ratelimit import limit_chat
 
 app = FastAPI(title="ResearchMate")
 
@@ -15,7 +16,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
-app.include_router(chat_router, dependencies=[Depends(require_key)])
+app.include_router(chat_router, dependencies=[Depends(require_key), Depends(limit_chat)])
 app.include_router(documents_router, dependencies=[Depends(require_key)])
 
 
