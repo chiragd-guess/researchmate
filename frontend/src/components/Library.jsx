@@ -2,7 +2,7 @@ import { useState } from 'react'
 import UploadPanel from './UploadPanel.jsx'
 import DocumentList from './DocumentList.jsx'
 import ChatPanel from './ChatPanel.jsx'
-import './library.css'
+import './Library.css'
 
 // Sample papers until backend is connected
 const samples = [
