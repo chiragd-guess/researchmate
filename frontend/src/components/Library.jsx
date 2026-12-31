@@ -5,6 +5,12 @@ import DocumentList from './DocumentList.jsx'
 import ChatPanel from './ChatPanel.jsx'
 import './Library.css'
 
+// Sample papers until backend is connected
+const samples = [
+  { id: '1', filename: 'attention.pdf' },
+  { id: '2', filename: 'bert.pdf' },
+]
+
 export default function Library() {
   const [documents, setDocuments] = useState([])
   const [error, setError] = useState('')
