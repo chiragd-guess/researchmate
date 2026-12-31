@@ -3,10 +3,12 @@ from llm import ask
 from rag import cited
 from db import get_connection
 from search import search
+import re 
 
 def answer(conn, question):
     hits = search(conn, question)
     reply = ask(question, hits) if hits else "NOT_FOUND"
+    reply = re.sub(r"【\s*(S\d+)[^】]*】", r"[\1]", reply)  # replace wide brackets with square brackets
     ids = cited(reply, len(hits))
     if reply.strip() == "NOT_FOUND" or not ids:
         return "Not found in your documents", []
